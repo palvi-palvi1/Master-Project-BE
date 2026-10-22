@@ -4,8 +4,8 @@ import mongoose from 'mongoose';
 const busSchema = new mongoose.Schema({
     origin: {type: String, required: true},
     destination: {type: String, required: true},
-    operator_name: {type: String, required: true},
-    operator_type: {type: String, enum: ['HRTC', 'Private'], required: true},
+    operatorName: {type: String, required: true},
+    operatorType: {type: String, enum: ['HRTC', 'Private'], required: true},
     departureTime: {type: String, required: true},
     arrivalTime: {type: String, required: true},
     fare: {type: Number, required: true},
@@ -15,5 +15,5 @@ const busSchema = new mongoose.Schema({
 }, {
     timestamps: true,
 });
-const Bus = model('Bus', busSchema);
+const Bus = mongoose.model('Bus', busSchema);
 export default Bus;
