@@ -9,9 +9,10 @@ const busSchema = new mongoose.Schema({
     departureTime: {type: String, required: true},
     arrivalTime: {type: String, required: true},
     fare: {type: Number, required: true},
-    distanceKM: {type: Number, required: true},
+    distanceKm: {type: Number, required: true},
     travelTime: {type: String, required: true},
     road: {type: String, required: true},
+    busType: {type: String, required: true},
 }, {
     timestamps: true,
 });
