@@ -10,7 +10,7 @@ const createBus = async (req, res, next) => {
             departureTime: req.body.departureTime,
             arrivalTime: req.body.arrivalTime,
             fare: req.body.fare,
-            distance: req.body.distance,
+            distanceKm: req.body.distanceKm,
             travelTime: req.body.travelTime,
             road: req.body.road,
             busType: req.body.busType,
