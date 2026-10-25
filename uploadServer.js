@@ -18,6 +18,8 @@ app.post('/upload-excel', upload.single('excelFile'), async (req, res) => {
         const worksheet = workbook.Sheets[sheetName];
         const jsonData = XLSX.utils.sheet_to_json(worksheet);
 
+
+        await Bus.deleteMany({});
         await Bus.insertMany(jsonData);
 
         res.json({ success: true, data: jsonData });
