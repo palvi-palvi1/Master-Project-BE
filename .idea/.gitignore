@@ -10,3 +10,4 @@
 /httpRequests/
 node_modules/
 .env
+.idea/
