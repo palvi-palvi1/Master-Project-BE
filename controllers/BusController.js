@@ -1,33 +1,25 @@
 import Bus from "../models/BusModel.js";
 
-const createBus = async (req, res, next) => {
-    try {
-        const newBus = new Bus({
-            origin: req.body.origin,
-            destination: req.body.destination,
-            operatorName: req.body.operatorName,
-            operatorType: req.body.operatorType,
-            departureTime: req.body.departureTime,
-            arrivalTime: req.body.arrivalTime,
-            fare: req.body.fare,
-            distanceKm: req.body.distanceKm,
-            travelTime: req.body.travelTime,
-            road: req.body.road,
-            busType: req.body.busType,
-        });
-        await newBus.save();
-        res.status(201).json(newBus);
-    } catch (err) {
-        next(err);
-    }
-}
 
 const getAllBuses = async (req, res, next) => {
     try {
-        const buses = await Bus.find({});
+        const searchOrigin = req.query.from;
+        const searchDestination = req.query.to;
+
+        let query = {};
+        if (searchOrigin) {
+            query.origin = searchOrigin;
+        }
+
+        if (searchDestination) {
+            query.destination = searchDestination;
+        }
+
+        const buses = await Bus.find(query)
         res.status(200).json(buses);
     } catch (err) {
         next(err);
+
     }
 }
 
@@ -42,4 +34,4 @@ const getBusById = async (req, res, next) => {
     }
 };
 
-export default {createBus, getAllBuses, getBusById}
+export default { getAllBuses, getBusById}
