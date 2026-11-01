@@ -3,16 +3,16 @@ import Bus from "../models/BusModel.js";
 
 const getAllBuses = async (req, res, next) => {
     try {
-        const searchOrigin = req.query.from;
-        const searchDestination = req.query.to;
+        const { origin, destination } = req.query;
+
 
         let query = {};
-        if (searchOrigin) {
-            query.origin = searchOrigin;
+        if (origin) {
+            query.origin = origin;
         }
 
-        if (searchDestination) {
-            query.destination = searchDestination;
+        if (destination) {
+            query.destination = destination;
         }
 
         const buses = await Bus.find(query)
