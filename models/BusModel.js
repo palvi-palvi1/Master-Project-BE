@@ -12,6 +12,7 @@ const busSchema = new mongoose.Schema({
     distanceKm: {type: Number, required: true},
     travelTime: {type: String, required: true},
     road: {type: String, required: true},
+    intermediateStations: {type: String, default: "Direct Route"}
 }, {
     timestamps: true,
 });
